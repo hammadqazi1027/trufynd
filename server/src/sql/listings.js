@@ -54,6 +54,7 @@ CREATE INDEX IF NOT EXISTS tf_listings_price_idx ON trufynd.listings (price);
 CREATE INDEX IF NOT EXISTS tf_listings_last_seen_idx ON trufynd.listings (last_seen DESC);
 CREATE INDEX IF NOT EXISTS tf_listings_image_count_idx ON trufynd.listings (image_count);
 CREATE INDEX IF NOT EXISTS tf_listings_filters_idx ON trufynd.listings (purpose, category_slug, city, price);
+CREATE INDEX IF NOT EXISTS tf_listings_similar_idx ON trufynd.listings (category_slug, price);
 CREATE INDEX IF NOT EXISTS tf_listings_source_filter_idx ON trufynd.listings (source, purpose, price);
 CREATE INDEX IF NOT EXISTS tf_listings_title_trgm_idx ON trufynd.listings USING gin (title gin_trgm_ops);
 `;

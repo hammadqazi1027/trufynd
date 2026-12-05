@@ -44,7 +44,7 @@ const CHECKS = [
     title: 'Roman Urdu & scam text',
     copy: 'We normalise gari, gaari and ghari, then scan for advance-payment language, overseas-seller stories and “no visit” requests.',
     evidence: ['“Advance payment, Easypaisa, no visit”', '“Roman Urdu detected: gari, kiraya”', '“No known scam phrases”'],
-    color: 'bg-[#E3E8D8] text-[#4E5D3A]',
+    color: 'bg-[#E0E7FF] text-[#3730A3]',
   },
   {
     key: 'seller',
@@ -76,7 +76,7 @@ export function TrustGuidePage() {
               <ShieldCheck size={12} /> Explainable by design
             </span>
             <h1 className="display mt-4 max-w-xl text-[52px] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-[66px]">
-              How Trufynd <span className="italic text-forest">decides.</span>
+              How Trufynd <span className="text-forest">decides.</span>
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-7 text-muted sm:text-[15px]">
               A trust score is only useful if you can argue with it. Every listing shows the five checks, the points
@@ -208,7 +208,7 @@ export function TrustGuidePage() {
                 <Info size={12} className="text-gold" /> Fairness rules
               </span>
               <h2 className="display mt-4 max-w-md text-4xl font-semibold leading-[1.02]">
-                What the score is <span className="italic text-gold">not.</span>
+                What the score is <span className="text-gold">not.</span>
               </h2>
               <p className="mt-3 max-w-md text-sm leading-7 text-cream/60">
                 Trufynd gives an opinion about someone else&apos;s ad. A wrong opinion can hurt an honest seller, so

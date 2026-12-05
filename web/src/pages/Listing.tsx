@@ -167,6 +167,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
 export function ListingPage() {
   const { uid = '' } = useParams();
   const [listing, setListing] = useState<Listing | null>(null);
+  const [similar, setSimilar] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -188,6 +189,20 @@ export function ListingPage() {
     setLoading(true);
     load();
   }, [load]);
+
+  useEffect(() => {
+    let alive = true;
+    setSimilar([]);
+    api
+      .get<{ items: Listing[] }>(`/listings/${uid}/similar`)
+      .then((res) => {
+        if (alive) setSimilar(res.items);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [uid]);
 
   const refreshed = useMemo(() => listing, [listing]);
 
@@ -369,7 +384,7 @@ export function ListingPage() {
                 This is an automatic check, not an accusation or a guarantee. The seller can raise the score by
                 verifying their phone number.
               </p>
-              <Link to="/trust" className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-gold hover:text-[#F0C2A0]">
+              <Link to="/trust" className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-gold hover:text-[#FDBA74]">
                 How scoring works <ArrowUpRight size={12} />
               </Link>
             </div>
@@ -460,7 +475,7 @@ export function ListingPage() {
           )}
 
           {/* SIMILAR */}
-          {listingData.similar && listingData.similar.length > 0 && (
+          {similar.length > 0 && (
             <section className="mt-8">
               <div className="flex items-end justify-between gap-3">
                 <div>
@@ -470,7 +485,7 @@ export function ListingPage() {
                 <Link to="/search" className="text-[10.5px] font-extrabold text-forest">See all</Link>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {listingData.similar.slice(0, 4).map((item) => (
+                {similar.slice(0, 4).map((item) => (
                   <ListingCard key={item.uid} listing={item} />
                 ))}
               </div>

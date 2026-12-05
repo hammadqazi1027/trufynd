@@ -3,6 +3,7 @@ import {
   buildHomePayload,
   getListingDetail,
   getMeta,
+  getSimilarListings,
   searchListings,
 } from '../services/listings.js';
 import { cachedJson } from '../services/cache.js';
@@ -84,6 +85,15 @@ router.get('/listings', async (req, res, next) => {
     const payload = { ...result, parsed };
     remember(cacheKey, payload);
     return res.json(payload);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/listings/:uid/similar', async (req, res, next) => {
+  try {
+    const items = await getSimilarListings(req.params.uid);
+    return res.json({ items });
   } catch (err) {
     return next(err);
   }

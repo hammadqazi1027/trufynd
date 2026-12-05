@@ -174,7 +174,7 @@ export function VerifyPage() {
             <ShieldCheck size={12} className="text-gold" /> Seller verification
           </span>
           <h1 className="display mt-5 max-w-md text-4xl font-semibold leading-[1.02] sm:text-[48px]">
-            One code. A <span className="italic text-gold">verified</span> badge.
+            One code. A <span className="text-gold">verified</span> badge.
           </h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-cream/60">
             A verified phone number tells buyers there is a real person behind the ad. It also adds 15 points to the

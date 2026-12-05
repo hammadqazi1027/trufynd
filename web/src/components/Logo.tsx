@@ -13,13 +13,13 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
         <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" aria-hidden="true">
           <path
             d="M12 2.8 20 6v6.1c0 4.6-3.2 8.1-8 10.1-4.8-2-8-5.5-8-10.1V6l8-3.2Z"
-            stroke="#EFF3E7"
+            stroke="#FFFFFF"
             strokeWidth="1.6"
-            fill={light ? 'rgba(239,243,231,.08)' : 'rgba(239,243,231,.08)'}
+            fill={light ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.08)'}
           />
           <path
             d="m8.4 12 2.5 2.5 4.9-5"
-            stroke="#D89A6E"
+            stroke="#FB923C"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -29,7 +29,7 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
       {!compact && (
         <span
           className={cn(
-            'text-[21px] font-extrabold tracking-[-0.045em]',
+            'text-[21px] font-display font-bold tracking-[-0.045em]',
             light ? 'text-cream' : 'text-ink',
           )}
         >

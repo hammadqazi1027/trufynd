@@ -48,19 +48,18 @@ NFR-001 … NFR-018).
 
 ## Design
 
-The visual direction is a **natural editorial trust layer**, not another marketplace clone.
-Olive green, oatmeal and clay, a display serif for the editorial voice, and a clear semantic
-palette for Safe / Caution / High risk.
+The visual direction is a **modern trust product**, not another marketplace clone. Cobalt blue,
+quiet white, and one signal-orange accent, with a contemporary sans-serif voice and a clear
+semantic palette for Safe / Caution / High risk.
 
-- **Olive** `#4A5638` — a natural, leafy primary that feels grown rather than corporate.
-- **Oat** `#F2EEE2` — warmth and readability; like unbleached paper, not a bank dashboard.
-- **Clay** `#D89A6E` / `#8E4F31` — sun-baked terracotta for verified marks, accents and the one action that needs attention.
-- **Sage** `#DDE4CE` — positive surfaces and selected states.
-- **Semantic bands** — Safe `#4C7A4B`, Caution `#B07C2C`, High risk `#B1503E`, each paired with a word and icon so colour is never the only signal.
-- **Fraunces + Manrope** — an editorial serif for headlines and prices, a geometric sans for dense UI text.
+- **Cobalt** `#1D4ED8` — a confident, familiar trust colour used for primary actions and links.
+- **Paper** `#F4F6F8` + **white** — calm, high-contrast surfaces that let listing photography do the work.
+- **Signal orange** `#FB923C` / `#C2410C` — the one warm accent, used for verified marks and emphasis.
+- **Semantic bands** — Safe `#16A34A`, Caution `#D97706`, High risk `#DC2626`, each paired with a word and icon so colour is never the only signal.
+- **Sora + Inter** — a geometric display face for headlines and prices, and a highly legible UI face for filters, evidence and tables.
 
-The previous forest-and-gold theme is preserved on the `theme/forest-v1` branch and in
-`docs/themes/forest-v1/`. Read the full rationale, contrast checks and Mobbin references in
+The two earlier themes are preserved on `theme/forest-v1` and `theme/olive-v2`, with token
+snapshots in `docs/themes/`. Read the full rationale, contrast checks and Mobbin references in
 [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ---

@@ -398,6 +398,25 @@ export async function getListingBase(uid) {
   );
 }
 
+export async function getListingPageBase(uid, userId = null) {
+  const userFields = userId
+    ? `EXISTS(SELECT 1 FROM trufynd.watchlist w WHERE w.user_id = $2 AND w.listing_uid = l.uid) AS saved,
+       EXISTS(SELECT 1 FROM trufynd.reports r2 WHERE r2.user_id = $2 AND r2.listing_uid = l.uid) AS reported`
+    : `false AS saved, false AS reported`;
+  return one(
+    `SELECT l.*, ls.score, ls.band, ls.factors, ls.computed_at,
+            (SELECT count(*)::int FROM trufynd.reports r WHERE r.listing_uid = l.uid AND r.status = 'open') AS open_reports,
+            (SELECT coalesce(jsonb_object_agg(reason, c), '{}'::jsonb)
+             FROM (SELECT reason, count(*)::int AS c FROM trufynd.reports
+                   WHERE listing_uid = l.uid AND status = 'open' GROUP BY reason) rr) AS reports_by_reason,
+            ${userFields}
+     FROM trufynd.listings l
+     LEFT JOIN trufynd.listing_scores ls ON ls.listing_uid = l.uid
+     WHERE l.uid = $1`,
+    userId ? [uid, userId] : [uid],
+  );
+}
+
 async function medianForListing(row) {
   const group = categoryGroup(row.category_slug, row.category_name);
   if (group === 'cars') {
@@ -518,44 +537,39 @@ export async function computeAndCacheScore(row, reports = 0) {
 }
 
 export async function getListingDetail(uid, userId = null) {
-  const row = await getListingBase(uid);
+  const row = await getListingPageBase(uid, userId);
   if (!row) return null;
 
-  const reportInfo = await getReportInfo(uid);
+  const openReports = Number(row.open_reports) || 0;
   let score = row.score;
   let band = row.band;
   let factors = factorList(row.factors);
 
   if (score === null || score === undefined || !factors.length) {
-    const computed = await computeAndCacheScore(row, reportInfo.openReports);
+    const computed = await computeAndCacheScore(row, openReports);
     score = computed.score;
     band = computed.band;
     factors = computed.factors;
   }
 
   const seller = await sellerForListing(row);
-  const similarRows = await many(
-    `SELECT ${cardColumns('l')}, ls.score, ls.band, ls.factors, ls.computed_at, false AS saved
-     FROM trufynd.listings l
-     LEFT JOIN trufynd.listing_scores ls ON ls.listing_uid = l.uid
-     WHERE l.uid <> $1 AND l.category_slug = $2
-       AND l.price BETWEEN $3 * 0.6 AND $3 * 1.6
-     ORDER BY abs(l.price - $3) ASC, ls.score DESC NULLS LAST
-     LIMIT 4`,
-    [uid, row.category_slug, Number(row.price) || 0],
-  );
-  const saved = userId
-    ? await one(`SELECT 1 FROM trufynd.watchlist WHERE user_id = $1 AND listing_uid = $2`, [userId, uid])
-    : null;
-  const reported = userId
-    ? await one(`SELECT 1 FROM trufynd.reports WHERE user_id = $1 AND listing_uid = $2`, [userId, uid])
-    : null;
 
-  const listing = mapListing({ ...row, score, band, factors, saved: Boolean(saved), reported: Boolean(reported) }, { detail: true });
+  const listing = mapListing(
+    {
+      ...row,
+      score,
+      band,
+      factors,
+      saved: Boolean(row.saved),
+      reported: Boolean(row.reported),
+      open_reports: openReports,
+    },
+    { detail: true },
+  );
   listing.seller = seller;
-  listing.openReports = reportInfo.openReports;
-  listing.reportsByReason = reportInfo.byReason;
-  listing.similar = similarRows.map((r) => mapListing(r));
+  listing.openReports = openReports;
+  listing.reportsByReason = row.reports_by_reason || {};
+  listing.similar = [];
 
   const observations = [];
   const sourceDate = row.source_created_at || row.first_seen;
@@ -570,6 +584,22 @@ export async function getListingDetail(uid, userId = null) {
   listing.lastChecked = row.last_seen;
 
   return listing;
+}
+
+export async function getSimilarListings(uid) {
+  const row = await one(`SELECT category_slug, price FROM trufynd.listings WHERE uid = $1`, [uid]);
+  if (!row) return [];
+  const rows = await many(
+    `SELECT ${cardColumns('l')}, ls.score, ls.band, ls.factors, ls.computed_at, false AS saved
+     FROM trufynd.listings l
+     LEFT JOIN trufynd.listing_scores ls ON ls.listing_uid = l.uid
+     WHERE l.uid <> $1 AND l.category_slug = $2
+       AND l.price BETWEEN $3 * 0.6 AND $3 * 1.6
+     ORDER BY abs(l.price - $3) ASC, ls.score DESC NULLS LAST
+     LIMIT 4`,
+    [uid, row.category_slug, Number(row.price) || 0],
+  );
+  return rows.map((r) => mapListing(r));
 }
 
 export async function getMeta() {

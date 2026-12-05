@@ -11,7 +11,7 @@ export function SourceBadge({
   size?: 'xs' | 'sm';
   className?: string;
 }) {
-  const meta = SOURCE_META[source] || { label: label || source, short: source.slice(0, 2).toUpperCase(), color: '#4A5638', mark: '?' };
+  const meta = SOURCE_META[source] || { label: label || source, short: source.slice(0, 2).toUpperCase(), color: '#1D4ED8', mark: '?' };
   return (
     <span
       className={cn(

@@ -137,7 +137,7 @@ export function HomePage() {
               Know the ad
               <br />
               before you{' '}
-              <span className="relative inline-block italic text-forest">
+              <span className="relative inline-block text-forest">
                 pay.
                 <svg
                   viewBox="0 0 180 12"
@@ -302,7 +302,7 @@ export function HomePage() {
           ]).map((source) => {
             const meta = SOURCE_COPY[source.source] || { domain: source.source, blurb: 'Marketplace listings' };
             const color =
-              source.source === 'zameen' ? '#4F7D63' : source.source === 'pakwheels' ? '#C07A3E' : '#3E7C6E';
+              source.source === 'zameen' ? '#059669' : source.source === 'pakwheels' ? '#EA580C' : '#0D9488';
             return (
               <Link
                 key={source.source}
@@ -365,7 +365,7 @@ export function HomePage() {
                 <ShieldCheck size={12} className="text-gold" /> The trust report
               </span>
               <h2 className="display mt-5 max-w-md text-4xl font-semibold leading-[1.02] sm:text-[48px]">
-                A score you can actually <span className="italic text-gold">read.</span>
+                A score you can actually <span className="text-gold">read.</span>
               </h2>
               <p className="mt-4 max-w-md text-sm leading-7 text-cream/60">
                 No mystery algorithm. Every listing shows the five checks, the points each one earned, and the exact
@@ -577,7 +577,7 @@ export function HomePage() {
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold">Free · no payment data</p>
               <h2 className="display mt-3 max-w-xl text-4xl font-semibold leading-[1.02] sm:text-[46px]">
-                Check the next ad before you <span className="italic text-gold">pay.</span>
+                Check the next ad before you <span className="text-gold">pay.</span>
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-6 text-cream/60">
                 Search 69,000 listings from three marketplaces, read the evidence, and save anything you want us to

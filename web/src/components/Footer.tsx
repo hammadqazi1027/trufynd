@@ -73,7 +73,7 @@ export function Footer() {
             </div>
             <a
               href="mailto:hello@trufynd.pk"
-              className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-gold transition hover:text-[#F0C2A0]"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-gold transition hover:text-[#FDBA74]"
             >
               <Mail size={14} /> hello@trufynd.pk <ArrowUpRight size={12} />
             </a>
