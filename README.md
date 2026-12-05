@@ -118,7 +118,7 @@ evidence are stored as JSONB, so the UI never re-derives an opinion.
 
 ### Database notes
 
-The Mobbin-style `zameen-db` connection exposed through MCP is **read-only**. The app
+The `zameen-db` connection exposed through MCP is **read-only**. The app
 therefore reads the scraped `public` tables and writes its own state into a separate
 **`trufynd` schema** on the same Postgres instance, using a normal pooled `pg` connection:
 
