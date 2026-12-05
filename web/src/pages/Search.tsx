@@ -95,6 +95,35 @@ export function SearchPage() {
     };
   }, [requestKey, toast]);
 
+  useEffect(() => {
+    const parsedFilters = data?.parsed?.filters;
+    if (!parsedFilters) return;
+    const next = new URLSearchParams(searchParams);
+    let changed = false;
+    const set = (key: string, value: unknown) => {
+      if (value === undefined || value === null || value === '') return;
+      if (next.get(key) !== String(value)) {
+        next.set(key, String(value));
+        changed = true;
+      }
+    };
+    set('purpose', parsedFilters.purpose);
+    set('group', parsedFilters.group);
+    set('city', parsedFilters.city);
+    set('minPrice', parsedFilters.minPrice);
+    set('maxPrice', parsedFilters.maxPrice);
+    set('beds', parsedFilters.beds);
+    if (parsedFilters.q !== undefined) {
+      if (parsedFilters.q) set('q', parsedFilters.q);
+      else if (next.get('q')) {
+        next.delete('q');
+        changed = true;
+      }
+    }
+    if (changed) setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data?.parsed]);
+
   const update = (patch: Record<string, unknown>) => {
     const next = new URLSearchParams(searchParams);
     Object.entries(patch).forEach(([key, value]) => {

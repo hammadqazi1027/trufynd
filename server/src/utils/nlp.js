@@ -158,6 +158,10 @@ export function parseQuery(raw = '') {
     const value = `${sector[1].toUpperCase()}-${sector[2].replace(/\s/g, '')}`;
     filters.q = value;
     chips.push({ key: 'q', label: value });
+    if (!filters.city) {
+      filters.city = 'Islamabad';
+      chips.push({ key: 'city', label: 'Islamabad' });
+    }
     text = text.replace(sector[0], ' ');
   } else {
     const area = LOCATIONS.find((l) => new RegExp(`\\b${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text));
