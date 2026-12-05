@@ -1,4 +1,4 @@
-# Design notes — Trufynd
+# Design notes — Trufynd · Natural / Olive theme
 
 ## 1. The brief behind the look
 
@@ -22,8 +22,8 @@ the rigour of a research report, and a colour language that still works in black
 
 ## 2. Research and references
 
-The layout was researched on **Mobbin** across property, travel and security products. The
-useful references were:
+The layout was researched on **Mobbin** across property, travel, wellness and home-goods
+products. The useful references were:
 
 | Reference | What we borrowed | What we did differently |
 |---|---|---|
@@ -33,6 +33,10 @@ useful references were:
 | [Stripe Radar](https://mobbin.com/screens/63b47007-2529-42d0-8701-6ef4ff10342e) | Calm presentation of fraud data; cards and bands | Removed dashboard density; one listing at a time |
 | [Upwork — Account health](https://mobbin.com/screens/5b29e613-f074-4e52-b913-e286d5772d61) | Trust language that protects the user being judged | Added the seller-verification path and fairness copy |
 | [Airbnb — wishlists](https://mobbin.com/screens/49fdf6ba-372f-45d8-abe0-1a80ae7f1015) | Saved items as a personal, visual collection | Saved cards carry live price-change state |
+| [Faire — olive storefront](https://mobbin.com/screens/f6352ef8-0262-4a31-9a20-c0f2383d7f91) | Olive header, warm cream cards, a rust block as the one accent | Kept one calm primary and used clay only where attention is earned |
+| [Hims — sand cards](https://mobbin.com/screens/502a37d5-2047-439a-893b-60190dde51e4) | Soft sand surfaces and generous product photography | Applied the same warmth to a data-heavy trust report |
+| [lululemon — natural tones](https://mobbin.com/screens/834fb566-5c77-4870-b8b4-62ec90a4776a) | Sage, stone and skin-warm neutrals | Used them as functional surfaces, not just imagery |
+| [Open — moss and sunlight](https://mobbin.com/screens/084d5db1-92f7-45dd-8fde-76e63893d492) | A deeper, botanical mood for the dark panels | Kept the dark surface to the one block that needs concentration |
 
 The overall composition (editorial headline, asymmetrical hero, oversized serif price) is
 deliberately closer to a **magazine feature** than to a SaaS dashboard.
@@ -41,34 +45,40 @@ deliberately closer to a **magazine feature** than to a SaaS dashboard.
 
 ## 3. Colour research
 
+The first version used a deep forest green and saffron gold. It was saved on the
+`theme/forest-v1` branch and in `docs/themes/forest-v1/`. The current version moves to a
+warmer, more botanical palette: **olive, oatmeal, sage and clay**.
+
 ### 3.1 The palette
 
 | Token | Hex | Role | Why |
 |---|---|---|---|
-| **Forest** | `#0E3F35` | Primary brand, buttons, dark trust panel | Deep green reads as stability, money and safety. It is unmistakably Pakistani without copying Zameen's bright green. It also gives a 11.3:1 contrast against cream — usable for large type and small labels. |
-| **Forest deep** | `#092D26` / `#0B332C` | Footer, dark surfaces | Creates depth without pure black; keeps the warmth. |
-| **Parchment** | `#F6F2E9` | Page background | Pure white makes a 70k-listing tool feel clinical. A warm paper tone lowers the visual temperature and makes photography feel editorial. |
-| **Cream** | `#FCFAF5` | Cards and sheets | A soft step above the page; enough separation for shadowless cards. |
-| **Saffron gold** | `#C68A37` | Verified, caution-adjacent accents, focus | Gold is a South Asian signal of value and attention. Used sparingly it feels premium; used everywhere it becomes noise. |
-| **Mint** | `#DCEEE4` / `#EEF6F1` | Positive surfaces, selected states | A green-tinted neutral so “safe” surfaces do not scream. |
-| **Safe** | `#187A52` on `#E4F3EA` | Safe band | Green but desaturated enough to sit beside photography. |
-| **Caution** | `#A96808` on `#FBF0D9` | Caution band | Amber, not yellow: readable on paper and distinct from gold decoration. |
-| **High risk** | `#B23A30` on `#FAE7E3` | High-risk band | A brick red rather than fire-engine red. Serious, not alarmist. |
-| **Ink** | `#12231C` | Body and headings | A green-black; warmer than `#000` and cohesive with forest. |
-| **Muted** | `#5E6B63` | Secondary text | A 5.36:1 contrast on cream, so supporting copy stays AA even at small sizes. |
+| **Olive** | `#4A5638` | Primary brand, buttons, dark trust panel | A natural, leafy green that feels grown rather than corporate. It is quieter than Zameen's bright green and stronger than a pastel sage, so it can carry buttons and small labels. 7.3:1 on cream. |
+| **Bark** | `#333C26` | Footer, dark surfaces | A brown-green that feels like walnut and moss; depth without a cold black. |
+| **Oat** | `#F2EEE2` | Page background | The colour of unbleached paper and limestone. It lowers the visual temperature and lets property photography feel like a printed brochure. |
+| **Cream** | `#FAF7EE` | Cards and sheets | A soft step above oat; enough separation for shadowless cards. |
+| **Clay** | `#D89A6E` | Accent on dark surfaces, verified marks, decorative rules | A sun-baked terracotta. Used sparingly, it brings warmth and a South Asian material feel without becoming a loud orange. |
+| **Clay deep** | `#8E4F31` | Accent text on light, accent buttons | A darker fired-clay tone for AA text and button backgrounds. 5.9:1 on cream. |
+| **Sage** | `#DDE4CE` / `#EFF3E7` | Positive surfaces, selected states | A green-tinted neutral so “safe” surfaces do not shout. |
+| **Safe** | `#4C7A4B` on `#E5F0DF` | Safe band | A moss green: natural, but distinct from the olive brand colour. |
+| **Caution** | `#B07C2C` on `#F8EDD8` | Caution band | Ochre and straw; readable on paper and distinct from clay decoration. |
+| **High risk** | `#B1503E` on `#F7E5DF` | High-risk band | A brick red rather than fire-engine red. Serious, not alarmist. |
+| **Ink** | `#2A2E22` | Body and headings | A warm olive-black; softer than `#000` and cohesive with the page. |
+| **Muted** | `#6B6A59` | Secondary text | 5.1:1 on cream, so supporting copy stays AA at small sizes. |
 
 ### 3.2 Contrast checks
 
 | Pair | Ratio | AA small text |
 |---|---:|---|
-| Forest on cream | 11.30:1 | ✅ |
-| Ink on parchment | 14.65:1 | ✅ |
-| Safe text on safe background | 7.20:1 | ✅ |
-| Caution text on caution background | 6.23:1 | ✅ |
-| High-risk text on high-risk background | 7.43:1 | ✅ |
-| Muted text on cream | 5.36:1 | ✅ |
-| Gold on dark forest | 4.65:1 | ✅ (large/UI) |
-| Gold-deep on gold-soft | 4.78:1 | ✅ |
+| Olive on cream | 7.32:1 | ✅ |
+| Ink on oat | 11.97:1 | ✅ |
+| Safe text on safe background | 6.13:1 | ✅ |
+| Caution text on caution background | 5.88:1 | ✅ |
+| High-risk text on high-risk background | 7.27:1 | ✅ |
+| Muted text on cream | 5.12:1 | ✅ |
+| Clay on bark | 4.83:1 | ✅ (large/UI) |
+| Clay-deep on clay-soft | 4.92:1 | ✅ |
+| Cream on olive | 7.32:1 | ✅ |
 
 The **band is never colour-only**. Every score appears with:
 
@@ -85,6 +95,8 @@ so the page survives colour blindness, greyscale printing and screenshots.
   buyer cannot tell whether they are on the marketplace or the trust layer.
 - **Traffic-light saturation.** Pure red/green creates alarm and stigmas honest sellers.
 - **Purple gradients / glassmorphism.** Trendy, but it weakens the documentary feel of a report.
+- **All-beige minimalism.** Without a strong olive and a clay accent, the report stops feeling
+  trustworthy and starts feeling like a lifestyle blog.
 
 ---
 
@@ -135,7 +147,7 @@ Everything respects `prefers-reduced-motion: reduce`.
 
 ## 7. Accessibility & mobile
 
-- Skip-to-content link, visible focus ring (`3px` gold at 75% opacity), keyboard-operable modal
+- Skip-to-content link, visible focus ring (`3px` clay at 75% opacity), keyboard-operable modal
   and gallery (arrow keys / Escape).
 - Form fields have labels, errors have `role="alert"`, toasts have `role="status"`.
 - Touch targets are at least 36–44 px.
@@ -156,10 +168,26 @@ The design tokens live in two places:
 Key shadows:
 
 ```css
---shadow-soft: 0 1px 2px rgba(18,35,28,.05), 0 10px 30px -18px rgba(18,35,28,.18);
---shadow-card: 0 2px 4px rgba(18,35,28,.04), 0 20px 45px -28px rgba(18,35,28,.28);
---shadow-lift: 0 4px 8px rgba(18,35,28,.05), 0 30px 60px -30px rgba(18,35,28,.35);
+--shadow-soft: 0 1px 2px rgba(42,46,34,.05), 0 10px 30px -18px rgba(42,46,34,.2);
+--shadow-card: 0 2px 4px rgba(42,46,34,.04), 0 20px 45px -28px rgba(42,46,34,.3);
+--shadow-lift: 0 4px 8px rgba(42,46,34,.05), 0 30px 60px -30px rgba(42,46,34,.38);
 ```
 
 The goal is a product that looks like it belongs in a design portfolio, but still feels
 credible to a buyer standing on a site in Islamabad with a phone in one hand.
+
+---
+
+## 9. Theme history
+
+| Version | Name | Status |
+|---|---|---|
+| v1 | Forest + saffron gold | Saved on `theme/forest-v1` and in `docs/themes/forest-v1/` |
+| v2 | Olive + oatmeal + clay | **Current** |
+
+To return to v1:
+
+```bash
+git checkout theme/forest-v1
+# or copy the two files from docs/themes/forest-v1/
+```

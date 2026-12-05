@@ -55,10 +55,10 @@ export function FactorRow({
                 width: `${pct}%`,
                 background:
                   factor.status === 'good'
-                    ? '#2D9C6C'
+                    ? '#5C8A58'
                     : factor.status === 'warn'
-                      ? '#D99A35'
-                      : '#D45A4C',
+                      ? '#C08E3F'
+                      : '#C25A46',
               }}
             />
           </div>

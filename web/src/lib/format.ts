@@ -43,7 +43,7 @@ export const BAND_META: Record<Band, { label: string; text: string; bg: string; 
     bg: 'bg-safe-soft',
     border: 'border-safe/20',
     dot: 'bg-safe',
-    hex: '#187A52',
+    hex: '#4C7A4B',
   },
   caution: {
     label: 'Caution',
@@ -51,7 +51,7 @@ export const BAND_META: Record<Band, { label: string; text: string; bg: string; 
     bg: 'bg-caution-soft',
     border: 'border-caution/20',
     dot: 'bg-caution',
-    hex: '#A96808',
+    hex: '#B07C2C',
   },
   high: {
     label: 'High risk',
@@ -59,14 +59,14 @@ export const BAND_META: Record<Band, { label: string; text: string; bg: string; 
     bg: 'bg-risk-soft',
     border: 'border-risk/20',
     dot: 'bg-risk',
-    hex: '#B23A30',
+    hex: '#B1503E',
   },
 };
 
 export const SOURCE_META: Record<string, { label: string; short: string; color: string; mark: string }> = {
-  zameen: { label: 'Zameen', short: 'ZM', color: '#0E7A5F', mark: 'Z' },
-  pakwheels: { label: 'PakWheels', short: 'PW', color: '#D97706', mark: 'P' },
-  olx: { label: 'OLX', short: 'OLX', color: '#0F766E', mark: 'O' },
+  zameen: { label: 'Zameen', short: 'ZM', color: '#4F7D63', mark: 'Z' },
+  pakwheels: { label: 'PakWheels', short: 'PW', color: '#C07A3E', mark: 'P' },
+  olx: { label: 'OLX', short: 'OLX', color: '#3E7C6E', mark: 'O' },
 };
 
 export function timeAgo(value: string | null | undefined): string {

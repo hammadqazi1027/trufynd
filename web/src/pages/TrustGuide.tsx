@@ -44,7 +44,7 @@ const CHECKS = [
     title: 'Roman Urdu & scam text',
     copy: 'We normalise gari, gaari and ghari, then scan for advance-payment language, overseas-seller stories and “no visit” requests.',
     evidence: ['“Advance payment, Easypaisa, no visit”', '“Roman Urdu detected: gari, kiraya”', '“No known scam phrases”'],
-    color: 'bg-[#e7ecff] text-[#3f51a5]',
+    color: 'bg-[#E3E8D8] text-[#4E5D3A]',
   },
   {
     key: 'seller',

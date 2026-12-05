@@ -74,7 +74,7 @@ export function SaveButton({
       className={cn(
         'grid h-9 w-9 place-items-center rounded-full border backdrop-blur transition',
         saved
-          ? 'border-gold/30 bg-gold text-forest-deep shadow-soft'
+          ? 'border-gold-deep/40 bg-gold-deep text-cream shadow-soft'
           : 'border-white/40 bg-cream/90 text-ink/70 hover:bg-white hover:text-forest',
         className,
       )}

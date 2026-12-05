@@ -302,7 +302,7 @@ export function HomePage() {
           ]).map((source) => {
             const meta = SOURCE_COPY[source.source] || { domain: source.source, blurb: 'Marketplace listings' };
             const color =
-              source.source === 'zameen' ? '#0E7A5F' : source.source === 'pakwheels' ? '#D97706' : '#0F766E';
+              source.source === 'zameen' ? '#4F7D63' : source.source === 'pakwheels' ? '#C07A3E' : '#3E7C6E';
             return (
               <Link
                 key={source.source}

@@ -48,17 +48,19 @@ NFR-001 … NFR-018).
 
 ## Design
 
-The visual direction is a **warm editorial trust layer**, not another marketplace clone.
-Deep forest green, parchment and saffron, a display serif for the editorial voice, and a
-clear semantic palette for Safe / Caution / High risk.
+The visual direction is a **natural editorial trust layer**, not another marketplace clone.
+Olive green, oatmeal and clay, a display serif for the editorial voice, and a clear semantic
+palette for Safe / Caution / High risk.
 
-- **Forest green** `#0E3F35` — trust, stability, money, and a Pakistani identity without copying Zameen's green.
-- **Parchment** `#F6F2E9` — warmth and readability; feels like a property brochure, not a bank dashboard.
-- **Saffron gold** `#C68A37` — attention and local warmth, used sparingly for “verified” and caution-adjacent accents.
-- **Semantic bands** — Safe `#187A52`, Caution `#A96808`, High risk `#B23A30`, each paired with a word and icon so colour is never the only signal.
+- **Olive** `#4A5638` — a natural, leafy primary that feels grown rather than corporate.
+- **Oat** `#F2EEE2` — warmth and readability; like unbleached paper, not a bank dashboard.
+- **Clay** `#D89A6E` / `#8E4F31` — sun-baked terracotta for verified marks, accents and the one action that needs attention.
+- **Sage** `#DDE4CE` — positive surfaces and selected states.
+- **Semantic bands** — Safe `#4C7A4B`, Caution `#B07C2C`, High risk `#B1503E`, each paired with a word and icon so colour is never the only signal.
 - **Fraunces + Manrope** — an editorial serif for headlines and prices, a geometric sans for dense UI text.
 
-Read the full rationale, contrast checks and Mobbin references in
+The previous forest-and-gold theme is preserved on the `theme/forest-v1` branch and in
+`docs/themes/forest-v1/`. Read the full rationale, contrast checks and Mobbin references in
 [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ---

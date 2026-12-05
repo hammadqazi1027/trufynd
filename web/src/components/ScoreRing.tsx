@@ -18,7 +18,7 @@ export function ScoreRing({
   dark?: boolean;
 }) {
   const [animated, setAnimated] = useState(0);
-  const color = dark ? '#DCEEE4' : BAND_META[band].hex;
+  const color = dark ? '#EFF3E7' : BAND_META[band].hex;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (Math.min(100, Math.max(0, animated)) / 100) * circumference;
@@ -41,7 +41,7 @@ export function ScoreRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={dark ? 'rgba(252,250,245,.16)' : '#EDE6D9'}
+          stroke={dark ? 'rgba(250,247,238,.16)' : '#E7E0D1'}
           strokeWidth={stroke}
         />
         <circle

@@ -31,7 +31,7 @@ function recall(key) {
 
 router.get('/home', async (_req, res, next) => {
   try {
-    const data = await cachedJson('home', 15 * 60_000, buildHomePayload);
+    const data = await cachedJson('home', 6 * 60 * 60_000, buildHomePayload);
     return res.json(data);
   } catch (err) {
     return next(err);
@@ -40,7 +40,7 @@ router.get('/home', async (_req, res, next) => {
 
 router.get('/meta', async (_req, res, next) => {
   try {
-    const data = await cachedJson('meta', 60 * 60_000, getMeta);
+    const data = await cachedJson('meta', 6 * 60 * 60_000, getMeta);
     return res.json(data);
   } catch (err) {
     return next(err);

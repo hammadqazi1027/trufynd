@@ -369,7 +369,7 @@ export function ListingPage() {
                 This is an automatic check, not an accusation or a guarantee. The seller can raise the score by
                 verifying their phone number.
               </p>
-              <Link to="/trust" className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-gold hover:text-[#e7b563]">
+              <Link to="/trust" className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-gold hover:text-[#F0C2A0]">
                 How scoring works <ArrowUpRight size={12} />
               </Link>
             </div>
