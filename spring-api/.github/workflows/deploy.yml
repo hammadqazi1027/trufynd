@@ -45,6 +45,8 @@ jobs:
             set -e
             cd /home/ubuntu/trufynd
             test -f .env || (echo "Missing /home/ubuntu/trufynd/.env" && exit 1)
+            mv -f trufynd-api-1.0.0.jar trufynd-api.jar
+            ls -lh trufynd-api.jar
             docker image inspect eclipse-temurin:21-jre >/dev/null 2>&1 || docker pull eclipse-temurin:21-jre
             docker rm -f trufynd-api >/dev/null 2>&1 || true
             docker run -d --name trufynd-api --restart unless-stopped \
