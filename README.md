@@ -45,7 +45,7 @@ This is the **full web product** for the Trufynd FYP:
 | **Listing detail** | Gallery, specs, price per sqft, seller trust, masked phones, price observations, map and similar listings |
 | **Watchlist + alerts** | Save a listing, detect price changes on the next read, receive price/report/band alerts |
 | **Buyer reports** | One report per buyer per listing, reasons and comment, score recalculated immediately |
-| **Seller verification** | Six-digit OTP (hashed, five-minute expiry, three attempts), verified badge, +15 seller points |
+| **Gmail verification** | Six-digit email code (hashed, 10-minute expiry, five attempts), verified badge, Gmail SMTP + dev-code fallback |
 | **Accounts** | Register, login, logout, hashed passwords, httpOnly cookie sessions |
 | **Trust guide** | A public explainer for the five checks, bands, fairness rules and FAQ |
 | **Responsive UI** | Designed for 360 px phones through wide desktop, with accessible word + colour bands |
@@ -288,8 +288,8 @@ password: Trufynd@123
 
 The demo account has a watchlist, alerts and buyer reports already seeded. Its phone is
 pre-verified so the seller-verification screen opens in the “verified” state. To test the
-OTP flow on a fresh account, the dev response includes `devCode` (there is no SMS gateway
-in the FYP demo).
+Gmail flow on a fresh account, configure Gmail SMTP in `spring-api/.env`; without SMTP credentials the
+dev response includes `devCode` for the FYP demo.
 
 ---
 
@@ -314,8 +314,8 @@ All routes are served by the **Spring Boot** service in `spring-api/`.
 | `PATCH/POST` | `/api/alerts/:id/read` · `/api/alerts/read-all` | Read state |
 | `GET` | `/api/reports` | The signed-in buyer's reports |
 | `POST` | `/api/listings/:uid/report` | Report a listing and recalculate |
-| `POST` | `/api/verify/start` · `/api/verify/confirm` | Seller OTP |
-| `GET` | `/api/verify/status` | Verification state |
+| `POST` | `/api/verify/email/start` · `/api/verify/email/confirm` | Gmail verification |
+| `GET` | `/api/verify/email/status` | Email verification state |
 | `POST` | `/api/admin/refresh` · `/api/admin/score` | Protected ETL endpoints (`X-Admin-Token`) |
 
 Listing IDs are prefixed by source: `z-sale-123`, `z-rent-123`, `ads-123`.
@@ -327,7 +327,7 @@ Listing IDs are prefixed by source: `z-sale-123`, `z-rent-123`, `ads-123`.
 - Passwords: **bcrypt cost 12**, never logged or returned.
 - Sessions: signed JWT in an **httpOnly, SameSite=Lax cookie** (7 days).
 - SQL: parameterised queries only; search sort fields are whitelisted.
-- OTP: **SHA-256 hash**, 5-minute expiry, 3 attempts, rate-limited.
+- Email OTP: **SHA-256 hash**, 10-minute expiry, 5 attempts, rate-limited. Gmail SMTP credentials are configured on the backend; a dev code is returned only when they are absent.
 - Phone numbers: stored on the server, **masked on the page** (`0321 ··· ··· 567`).
 - Rate limits: auth, reports and verification endpoints.
 - No payment data is ever collected. The product never removes or edits a marketplace ad.
