@@ -31,7 +31,9 @@ This is the **full web product** for the Trufynd FYP:
 |---|---|
 | **Unified search** | One query across Zameen property (sale + rent), PakWheels cars and OLX, with category, city, price, bedrooms, source and trust-band filters |
 | **Natural-language search** | “3 bed house in F-8 under 5 crore” is parsed into real filters on the server and shown as chips |
+| **Ask Trufynd chat box** | A floating conversational search assistant that understands a full sentence, shows the parsed filters and returns scored listings |
 | **Voice search** | Browser speech recognition fills the query and runs the search |
+| **Spring Boot backend** | Java 21 / Spring Boot 3 API with JDBC, JWT cookies, BCrypt, rate limiting and admin ETL endpoints |
 | **Trust report** | Five weighted checks with points, reasons, evidence chips, a band word and a colour |
 | **Listing detail** | Gallery, specs, price per sqft, seller trust, masked phones, price observations, map and similar listings |
 | **Watchlist + alerts** | Save a listing, detect price changes on the next read, receive price/report/band alerts |
@@ -105,7 +107,8 @@ evidence are stored as JSONB, so the UI never re-derives an opinion.
                                                     └────────────┬────────────┘
                                                                  │  parameterised SQL
                                       ┌──────────────────────────▼──────────────────────────┐
-                                      │ Express API (Node 20)                               │
+                                      │ Spring Boot API (Java 21)                           │
+                                      │ spring-api/ · JdbcTemplate · JWT · BCrypt           │
                                       │ /api/listings · /api/home · /api/auth · /api/alerts │
                                       │ /api/watchlist · /api/reports · /api/verify         │
                                       └──────────────────────────┬──────────────────────────┘
@@ -113,7 +116,7 @@ evidence are stored as JSONB, so the UI never re-derives an opinion.
                                       ┌──────────────────────────▼──────────────────────────┐
                                       │ React 18 + TypeScript + Vite + Tailwind             │
                                       │ Home · Search · Listing · Watchlist · Alerts ·      │
-                                      │ Verify · Trust guide · Auth                          │
+                                      │ Verify · Trust guide · Auth · Ask Trufynd chat      │
                                       └─────────────────────────────────────────────────────┘
 ```
 
@@ -121,14 +124,57 @@ evidence are stored as JSONB, so the UI never re-derives an opinion.
 
 The `zameen-db` connection exposed through MCP is **read-only**. The app
 therefore reads the scraped `public` tables and writes its own state into a separate
-**`trufynd` schema** on the same Postgres instance, using a normal pooled `pg` connection:
+**`trufynd` schema** on the same Postgres instance, using the **Spring Boot API**
+(`spring-api/`, JdbcTemplate + HikariCP):
 
 - `trufynd.listings` — a materialised index of the three sources (refreshed daily)
 - `trufynd.listing_scores` — score, band and factor JSONB per listing
 - `trufynd.users`, `watchlist`, `alerts`, `reports`, `verifications`
 - `trufynd.app_cache` — small JSON cache for home/meta payloads
 
-No scraped table is modified by the web app.
+No scraped table is modified by the web app. The legacy Node API in `server/` is kept only
+for the one-time data pipeline (`migrate`, `refresh`, `seed:scores`); the running backend is
+**Spring Boot**.
+
+---
+
+## Backend — Spring Boot
+
+The API is a real Spring Boot 3 / Java 21 service, not a Node server:
+
+- **Spring Web MVC** controllers under `/api`
+- **Spring JDBC + HikariCP** with parameterised SQL
+- **JWT in an httpOnly cookie** for sessions
+- **BCrypt** password hashing
+- **Bean validation**, a global JSON error handler and an in-memory rate limiter
+- **Admin ETL endpoints** — `POST /api/admin/refresh` and `POST /api/admin/score`, protected by `X-Admin-Token`
+- `schema.sql` creates the `trufynd` schema on first boot
+- Maven wrapper included (`spring-api/mvnw`)
+
+```text
+spring-api/src/main/java/pk/trufynd/api/
+├── config/        CORS, password encoder, rate limiter, error handler
+├── security/      JWT service, auth filter, request user
+├── service/       listings, home/meta cache, watchlist, alerts, reports, verification, sellers
+├── util/          category groups, fallback images, JSON helpers
+└── web/           auth, listings, watchlist, alerts, reports, verify, sellers, admin, health
+```
+
+---
+
+## Ask Trufynd — chat box
+
+A floating **“Ask Trufynd”** assistant is available on every page. It is a **conversational
+search** UI, not a live support agent:
+
+- Type a full sentence such as “3 bed house in F-8 under 5 crore”
+- It calls the Spring `/api/listings` parser and shows the interpreted chips
+- It returns three scored listings and a link to the full search
+- It works for guests; saving still requires an account
+
+<p align="center">
+  <img src="docs/screenshots/chat.jpg" alt="Ask Trufynd chat box" width="76%" />
+</p>
 
 ---
 
@@ -136,6 +182,7 @@ No scraped table is modified by the web app.
 
 ### 1. Requirements
 
+- **Java 21** (Temurin or any JDK 21)
 - Node.js **20+**
 - A PostgreSQL 16 database with the scraped `zameen_ads_sale`, `zameen_ads_rent`,
   `ads`, `ad_images`, `ad_phones`, `sources`, `sellers`, `seller_trust_latest` tables
@@ -149,34 +196,52 @@ cd trufynd
 npm run install:all
 ```
 
+The Maven wrapper is committed, so Maven does not need to be installed globally.
+
 ### 3. Configure
 
 ```bash
-cp server/.env.example server/.env
-# edit server/.env
+cp spring-api/.env.example spring-api/.env
+# edit spring-api/.env
 ```
 
 ```env
-PORT=4000
-DATABASE_URL=postgresql://USER:PASSWORD@127.0.0.1:15432/zameen
-JWT_SECRET=replace-with-a-long-random-string
-WEB_ORIGIN=http://localhost:5173
-NODE_ENV=development
+TRUEFYND_DB_URL=jdbc:postgresql://127.0.0.1:15432/zameen
+TRUEFYND_DB_USER=zameen
+TRUEFYND_DB_PASSWORD=your-password
+TRUEFYND_JWT_SECRET=replace-with-a-long-random-string-at-least-32-chars
+TRUEFYND_WEB_ORIGIN=http://localhost:5173
+TRUEFYND_EXPOSE_OTP=true
+TRUEFYND_ADMIN_TOKEN=dev-admin-token
 ```
 
-### 4. Build the index and scores
+The legacy Node ETL scripts also need `server/.env`:
+
+```bash
+cp server/.env.example server/.env
+# edit server/.env with DATABASE_URL and JWT_SECRET
+```
+
+### 4. Build the data index and scores
 
 ```bash
 npm run setup
 ```
 
-`setup` runs three steps:
+`setup` runs the Node ETL pipeline:
 
 1. `migrate` — creates the `trufynd` schema, tables, indexes and the demo account
 2. `refresh` — copies the current active ads into `trufynd.listings` (~30 s)
 3. `seed:scores` — scores every listing inside Postgres (~3–4 min) and warms caches
 
-Re-run `npm run refresh && npm run seed:scores -- --skip-score` after a new scrape.
+After a new scrape, run `npm run refresh && npm run seed:scores -- --skip-score`.
+
+The same ETL is also available from Spring Boot once the app is running:
+
+```bash
+curl -X POST localhost:8080/api/admin/refresh -H "X-Admin-Token: dev-admin-token"
+curl -X POST localhost:8080/api/admin/score   -H "X-Admin-Token: dev-admin-token"
+```
 
 ### 5. Develop
 
@@ -185,16 +250,26 @@ npm run dev
 ```
 
 - Web: http://localhost:5173
-- API: http://localhost:4000/api/health
+- Spring API: http://localhost:8080/api/health
 
-Vite proxies `/api` to the API server, so cookies and sessions work without CORS pain.
+`npm run dev` starts the Spring Boot API and Vite together. Vite proxies `/api` to
+`localhost:8080`, so cookies and sessions work without CORS issues.
 
 ### 6. Production
 
 ```bash
-npm run build     # builds the React app into web/dist
-npm start         # Express serves the API + the built SPA on :4000
+npm run build          # React → web/dist
+npm run build:spring   # Spring Boot jar → spring-api/target/
 ```
+
+Serve `web/dist` with Nginx (or any static host) and run the Spring Boot jar:
+
+```bash
+java -jar spring-api/target/trufynd-api-1.0.0.jar
+```
+
+Point the web server's `/api` proxy at the Spring Boot port. The API and the SPA can also
+share a host with Nginx doing the split.
 
 ### Demo account
 
@@ -212,21 +287,28 @@ in the FYP demo).
 
 ## API overview
 
+All routes are served by the **Spring Boot** service in `spring-api/`.
+
 | Method | Route | Purpose |
 |---|---|---|
+| `GET` | `/api/health` | Spring + database health |
 | `GET` | `/api/home` | Cached stats, featured picks and risky examples |
 | `GET` | `/api/meta` | Cities, categories, sources, bands, price stats |
 | `GET` | `/api/parse?q=` | Turn a sentence into filters and chips |
 | `GET` | `/api/listings` | Search + filters + pagination |
-| `GET` | `/api/listings/:uid` | Full trust report, seller, similar, history |
+| `GET` | `/api/listings/:uid` | Full trust report, seller and history |
+| `GET` | `/api/listings/:uid/similar` | Similar listings (separate request) |
+| `GET` | `/api/sellers/:id` | Seller profile and reviews |
 | `POST` | `/api/auth/register` · `/login` · `/logout` | Session management |
 | `GET` | `/api/auth/me` | Current user or `null` |
 | `GET/POST/DELETE` | `/api/watchlist` · `/api/watchlist/:uid` | Saved listings |
 | `GET` | `/api/alerts` | Alerts feed and unread count |
 | `PATCH/POST` | `/api/alerts/:id/read` · `/api/alerts/read-all` | Read state |
+| `GET` | `/api/reports` | The signed-in buyer's reports |
 | `POST` | `/api/listings/:uid/report` | Report a listing and recalculate |
 | `POST` | `/api/verify/start` · `/api/verify/confirm` | Seller OTP |
 | `GET` | `/api/verify/status` | Verification state |
+| `POST` | `/api/admin/refresh` · `/api/admin/score` | Protected ETL endpoints (`X-Admin-Token`) |
 
 Listing IDs are prefixed by source: `z-sale-123`, `z-rent-123`, `ads-123`.
 

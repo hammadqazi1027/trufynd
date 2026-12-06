@@ -9,3 +9,6 @@ web/.env
 .vite/
 
 *.tsbuildinfo
+
+spring-api/target/
+spring-api/.env

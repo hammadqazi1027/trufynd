@@ -1,0 +1,37 @@
+server:
+  port: ${TRUEFYND_PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: trufynd-api
+  datasource:
+    url: ${TRUEFYND_DB_URL:jdbc:postgresql://127.0.0.1:15432/zameen}
+    username: ${TRUEFYND_DB_USER:zameen}
+    password: ${TRUEFYND_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 0
+      connection-timeout: 15000
+      idle-timeout: 20000
+      keepalive-time: 30000
+  sql:
+    init:
+      mode: always
+      continue-on-error: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+trufynd:
+  jwt-secret: ${TRUEFYND_JWT_SECRET:trufynd_dev_secret_change_me_2026}
+  web-origin: ${TRUEFYND_WEB_ORIGIN:http://localhost:5173}
+  expose-otp: ${TRUEFYND_EXPOSE_OTP:true}
+  admin-token: ${TRUEFYND_ADMIN_TOKEN:dev-admin-token}
+
+logging:
+  level:
+    pk.trufynd: INFO
