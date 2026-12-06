@@ -15,8 +15,11 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
+        String[] origins = webOrigin.split(",");
+        for (int i = 0; i < origins.length; i++) origins[i] = origins[i].trim();
         registry.addMapping("/api/**")
-                .allowedOrigins(webOrigin, "http://localhost:5173", "http://127.0.0.1:5173")
+                .allowedOrigins(origins)
+                .allowedOriginPatterns("https://*.vercel.app")
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);

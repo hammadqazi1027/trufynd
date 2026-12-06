@@ -12,12 +12,14 @@ import {
   X,
 } from 'lucide-react';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { cn, initials } from '../lib/format';
 
 const LINKS = [
   { to: '/search', label: 'Explore listings' },
+  { to: '/assistant', label: 'Assistant' },
   { to: '/trust', label: 'How trust works' },
   { to: '/watchlist', label: 'Watchlist' },
 ];
@@ -88,7 +90,7 @@ export function Navbar() {
                 className={({ isActive }) =>
                   cn(
                     'rounded-full px-3.5 py-2 text-[13px] font-bold transition',
-                    isActive ? 'bg-mint-soft text-forest' : 'text-ink/65 hover:bg-white/70 hover:text-ink',
+                    isActive ? 'bg-mint-soft text-forest' : 'text-ink/65 hover:bg-surface/70 hover:text-ink',
                   )
                 }
               >
@@ -99,10 +101,11 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => navigate('/search')}
-            className="grid h-9 w-9 place-items-center rounded-full text-ink/60 transition hover:bg-white hover:text-ink"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink/60 transition hover:bg-surface hover:text-ink"
             aria-label="Search listings"
           >
             <Search size={18} />
@@ -112,7 +115,7 @@ export function Navbar() {
             <>
               <Link
                 to="/alerts"
-                className="relative grid h-9 w-9 place-items-center rounded-full text-ink/60 transition hover:bg-white hover:text-ink"
+                className="relative grid h-9 w-9 place-items-center rounded-full text-ink/60 transition hover:bg-surface hover:text-ink"
                 aria-label={`Alerts${unread ? `, ${unread} unread` : ''}`}
               >
                 <Bell size={18} />
@@ -145,9 +148,8 @@ export function Navbar() {
                     <div className="px-3 py-2.5">
                       <p className="truncate text-sm font-extrabold">{user.name}</p>
                       <p className="truncate text-xs text-muted">{user.email}</p>
-                      {user.phoneVerified && (
-                        <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-safe-soft px-2 py-1 text-[10px] font-extrabold text-safe-deep">
-                          <ShieldCheck size={11} /> Verified seller
+                      {(user.emailVerified || user.phoneVerified) && (                        <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-safe-soft px-2 py-1 text-[10px] font-extrabold text-safe-deep">
+                          <ShieldCheck size={11} /> Verified account
                         </span>
                       )}
                     </div>
@@ -222,6 +224,7 @@ export function Navbar() {
             </Link>
           </nav>
           <div className="mt-3 flex gap-2 border-t border-line pt-4">
+            <ThemeToggle className="shrink-0" />
             {user ? (
               <>
                 <Link to="/watchlist" className="btn-outline btn-sm flex-1">

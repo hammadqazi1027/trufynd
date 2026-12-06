@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Bot, MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import type { Listing, SearchResponse } from '../lib/types';
 import { api } from '../lib/api';
@@ -23,6 +23,7 @@ const QUICK_PROMPTS = [
 ];
 
 export function ChatBox() {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -86,6 +87,8 @@ export function ChatBox() {
     }
   };
 
+  if (location.pathname === '/assistant') return null;
+
   return (
     <>
       <button
@@ -109,7 +112,7 @@ export function ChatBox() {
         >
           <div className="flex items-center justify-between bg-forest px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/12">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-surface/12">
                 <Bot size={17} />
               </span>
               <div>
@@ -117,14 +120,23 @@ export function ChatBox() {
                 <p className="text-[9px] font-semibold text-white/55">Conversational search · not a live agent</p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-white/20"
-              aria-label="Close assistant"
-            >
-              <X size={15} />
-            </button>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/assistant"
+                onClick={() => setOpen(false)}
+                className="hidden rounded-full bg-surface/10 px-2.5 py-1.5 text-[9px] font-extrabold text-white/75 hover:bg-surface/20 sm:inline-block"
+              >
+                Full page
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="grid h-8 w-8 place-items-center rounded-full bg-surface/10 hover:bg-surface/20"
+                aria-label="Close assistant"
+              >
+                <X size={15} />
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-3 py-4">
@@ -136,7 +148,7 @@ export function ChatBox() {
                       'rounded-2xl px-3.5 py-2.5 text-[11.5px] leading-5',
                       message.role === 'user'
                         ? 'rounded-br-md bg-forest text-white'
-                        : 'rounded-bl-md border border-line bg-white text-ink/80',
+                        : 'rounded-bl-md border border-line bg-surface text-ink/80',
                     )}
                   >
                     {message.text}
@@ -159,7 +171,7 @@ export function ChatBox() {
                           key={item.uid}
                           to={`/listing/${item.uid}`}
                           onClick={() => setOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-line bg-white p-1.5 transition hover:border-forest/25 hover:shadow-soft"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-surface p-1.5 transition hover:border-forest/25 hover:shadow-soft"
                         >
                           <img
                             src={item.cover}
@@ -192,7 +204,7 @@ export function ChatBox() {
 
             {sending && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-line bg-white px-3.5 py-3">
+                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-3">
                   {[0, 1, 2].map((dot) => (
                     <span key={dot} className="h-1.5 w-1.5 animate-pulse rounded-full bg-forest/50" style={{ animationDelay: `${dot * 120}ms` }} />
                   ))}
@@ -209,7 +221,7 @@ export function ChatBox() {
                   key={prompt}
                   type="button"
                   onClick={() => send(prompt)}
-                  className="rounded-full border border-line bg-white px-2.5 py-1.5 text-[9.5px] font-bold text-ink/60 transition hover:border-forest/25 hover:text-forest"
+                  className="rounded-full border border-line bg-surface px-2.5 py-1.5 text-[9.5px] font-bold text-ink/60 transition hover:border-forest/25 hover:text-forest"
                 >
                   {prompt}
                 </button>
@@ -222,7 +234,7 @@ export function ChatBox() {
               event.preventDefault();
               send(input);
             }}
-            className="flex items-center gap-2 border-t border-line bg-white p-2.5"
+            className="flex items-center gap-2 border-t border-line bg-surface p-2.5"
           >
             <Sparkles size={15} className="ml-1 shrink-0 text-forest/50" />
             <input

@@ -10,6 +10,11 @@ import { AlertsPage } from './pages/Alerts';
 import { VerifyPage } from './pages/VerifySeller';
 import { LoginPage, RegisterPage } from './pages/Auth';
 import { TrustGuidePage } from './pages/TrustGuide';
+import { AssistantPage } from './pages/Assistant';
+import { ReferralPage } from './pages/Referral';
+import { AffiliatePage } from './pages/Affiliate';
+import { WelcomePage } from './pages/Welcome';
+import { ReportsPage } from './pages/Reports';
 import { NotFoundPage } from './pages/NotFound';
 
 export default function App() {
@@ -26,6 +31,11 @@ export default function App() {
               <Route path="/alerts" element={<AlertsPage />} />
               <Route path="/verify" element={<VerifyPage />} />
               <Route path="/trust" element={<TrustGuidePage />} />
+              <Route path="/assistant" element={<AssistantPage />} />
+              <Route path="/referral" element={<ReferralPage />} />
+              <Route path="/affiliate" element={<AffiliatePage />} />
+              <Route path="/welcome" element={<WelcomePage />} />
+              <Route path="/reports" element={<ReportsPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="*" element={<NotFoundPage />} />

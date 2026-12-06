@@ -152,7 +152,7 @@ export function AlertsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-[13px] font-extrabold">{alert.title}</p>
-                    <span className="rounded-full bg-white/70 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-muted">{meta.label}</span>
+                    <span className="rounded-full bg-surface/70 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-muted">{meta.label}</span>
                     {!alert.is_read && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
                   </div>
                   <p className="mt-1 text-[11.5px] leading-5 text-muted">{alert.message}</p>
@@ -174,7 +174,7 @@ export function AlertsPage() {
                   <button
                     type="button"
                     onClick={() => markRead(alert)}
-                    className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-muted transition hover:bg-white hover:text-forest"
+                    className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-surface/80 text-muted transition hover:bg-surface hover:text-forest"
                     aria-label="Mark as read"
                   >
                     <Check size={12} />

@@ -6,6 +6,13 @@ Trufynd pulls live ads from **Zameen**, **PakWheels** and **OLX**, gives each li
 0–100 trust score, and shows the evidence behind the score before a buyer sends money
 or travels to a site visit.
 
+> **Live demo:** https://trufynd-frontend.vercel.app  
+> **Frontend repo:** https://github.com/hammadqazi1027/trufynd-frontend  
+> **Spring Boot repo:** https://github.com/hammadqazi1027/trufynd-backend  
+> Pushing to the frontend deploys to Vercel. Pushing to the backend deploys to the EC2 host
+> through GitHub Actions and Docker. The API is served through a Cloudflare quick tunnel
+> because the EC2 security group only exposes SSH/Postgres.
+
 <p align="center">
   <img src="docs/screenshots/home.jpg" alt="Trufynd home page" width="100%" />
 </p>

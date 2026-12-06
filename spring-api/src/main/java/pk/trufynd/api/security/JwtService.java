@@ -21,12 +21,13 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String create(long userId, String email, String name) {
+    public String create(long userId, String email, String name, String role) {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(Long.toString(userId))
                 .claim("email", email)
                 .claim("name", name)
+                .claim("role", role)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(ttl)))
                 .signWith(key)

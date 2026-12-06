@@ -11,6 +11,8 @@ const COLUMNS = [
       { label: 'How trust works', to: '/trust' },
       { label: 'Watchlist', to: '/watchlist' },
       { label: 'Alerts', to: '/alerts' },
+      { label: 'Referral program', to: '/referral' },
+      { label: 'Affiliate program', to: '/affiliate' },
     ],
   },
   {

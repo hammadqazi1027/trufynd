@@ -1,0 +1,64 @@
+name: Deploy Spring Boot API to EC2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: trufynd-api-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build jar
+        run: ./mvnw -q -DskipTests package
+
+      - name: Copy jar to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: target/trufynd-api-1.0.0.jar
+          target: /home/ubuntu/trufynd
+          strip_components: 1
+
+      - name: Restart API container
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            cd /home/ubuntu/trufynd
+            test -f .env || (echo "Missing /home/ubuntu/trufynd/.env" && exit 1)
+            docker image inspect eclipse-temurin:21-jre >/dev/null 2>&1 || docker pull eclipse-temurin:21-jre
+            docker rm -f trufynd-api >/dev/null 2>&1 || true
+            docker run -d --name trufynd-api --restart unless-stopped \
+              --network host \
+              -v /home/ubuntu/trufynd/trufynd-api.jar:/app/app.jar:ro \
+              --env-file /home/ubuntu/trufynd/.env \
+              eclipse-temurin:21-jre java -XX:MaxRAMPercentage=70 -jar /app/app.jar
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8080/api/health >/dev/null; then
+                echo "API healthy"
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "API health check failed"
+            docker logs --tail 80 trufynd-api
+            exit 1

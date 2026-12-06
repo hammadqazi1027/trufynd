@@ -1,32 +1,46 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        paper: '#F4F6F8',
-        cream: '#FFFFFF',
-        ink: '#0B1220',
-        muted: '#5B6472',
-        line: '#E3E7EE',
+        paper: 'rgb(var(--tf-paper) / <alpha-value>)',
+        cream: 'rgb(var(--tf-cream) / <alpha-value>)',
+        surface: 'rgb(var(--tf-surface) / <alpha-value>)',
+        ink: 'rgb(var(--tf-ink) / <alpha-value>)',
+        muted: 'rgb(var(--tf-muted) / <alpha-value>)',
+        line: 'rgb(var(--tf-line) / <alpha-value>)',
         forest: {
-          DEFAULT: '#1D4ED8',
-          deep: '#0B1B3A',
-          soft: '#3B82F6',
+          DEFAULT: 'rgb(var(--tf-forest) / <alpha-value>)',
+          deep: 'rgb(var(--tf-forest-deep) / <alpha-value>)',
+          soft: 'rgb(var(--tf-forest-soft) / <alpha-value>)',
         },
         mint: {
-          DEFAULT: '#DCE7FF',
-          soft: '#EDF3FF',
-          deep: '#BFD3FF',
+          DEFAULT: 'rgb(var(--tf-mint) / <alpha-value>)',
+          soft: 'rgb(var(--tf-mint-soft) / <alpha-value>)',
+          deep: 'rgb(var(--tf-mint-deep) / <alpha-value>)',
         },
         gold: {
-          DEFAULT: '#FB923C',
-          soft: '#FFF0E4',
-          deep: '#C2410C',
+          DEFAULT: 'rgb(var(--tf-gold) / <alpha-value>)',
+          soft: 'rgb(var(--tf-gold-soft) / <alpha-value>)',
+          deep: 'rgb(var(--tf-gold-deep) / <alpha-value>)',
         },
-        safe: { DEFAULT: '#16A34A', soft: '#DCFCE7', deep: '#166534' },
-        caution: { DEFAULT: '#D97706', soft: '#FEF3C7', deep: '#92400E' },
-        risk: { DEFAULT: '#DC2626', soft: '#FEE2E2', deep: '#991B1B' },
+        safe: {
+          DEFAULT: 'rgb(var(--tf-safe) / <alpha-value>)',
+          soft: 'rgb(var(--tf-safe-soft) / <alpha-value>)',
+          deep: 'rgb(var(--tf-safe-deep) / <alpha-value>)',
+        },
+        caution: {
+          DEFAULT: 'rgb(var(--tf-caution) / <alpha-value>)',
+          soft: 'rgb(var(--tf-caution-soft) / <alpha-value>)',
+          deep: 'rgb(var(--tf-caution-deep) / <alpha-value>)',
+        },
+        risk: {
+          DEFAULT: 'rgb(var(--tf-risk) / <alpha-value>)',
+          soft: 'rgb(var(--tf-risk-soft) / <alpha-value>)',
+          deep: 'rgb(var(--tf-risk-deep) / <alpha-value>)',
+        },
       },
       fontFamily: {
         display: ['Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],

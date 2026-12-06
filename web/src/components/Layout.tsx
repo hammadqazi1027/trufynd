@@ -3,6 +3,12 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { ScrollToTop } from './ScrollToTop';
 import { ChatBox } from './ChatBox';
+import { ScrollProgress, BackToTop } from './ScrollProgress';
+import { CommandPalette } from './CommandPalette';
+import { CookieBanner } from './CookieBanner';
+import { FloatingContact } from './FloatingContact';
+import { UtmTracker } from './UtmTracker';
+import { ErrorBoundary } from './ErrorBoundary';
 
 export function Layout() {
   return (
@@ -14,12 +20,20 @@ export function Layout() {
         Skip to content
       </a>
       <ScrollToTop />
+      <UtmTracker />
+      <ScrollProgress />
+      <CommandPalette />
       <Navbar />
       <main id="main" className="flex-1">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <Footer />
       <ChatBox />
+      <FloatingContact />
+      <BackToTop />
+      <CookieBanner />
     </div>
   );
 }

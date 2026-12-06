@@ -7,10 +7,12 @@ CREATE TABLE IF NOT EXISTS trufynd.users (
   password_hash text NOT NULL,
   phone         text,
   phone_verified_at timestamptz,
+  email_verified_at timestamptz,
   role          text NOT NULL DEFAULT 'buyer',
   created_at    timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS trufynd_users_email_uidx ON trufynd.users (lower(email));
+ALTER TABLE trufynd.users ADD COLUMN IF NOT EXISTS email_verified_at timestamptz;
 
 CREATE TABLE IF NOT EXISTS trufynd.watchlist (
   id              bigserial PRIMARY KEY,
@@ -58,6 +60,33 @@ CREATE TABLE IF NOT EXISTS trufynd.verifications (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS trufynd_verifications_user_idx ON trufynd.verifications (user_id, phone, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS trufynd.email_verifications (
+  id          bigserial PRIMARY KEY,
+  user_id     bigint NOT NULL REFERENCES trufynd.users(id) ON DELETE CASCADE,
+  email       text NOT NULL,
+  code_hash   text NOT NULL,
+  expires_at  timestamptz NOT NULL,
+  attempts    integer NOT NULL DEFAULT 0,
+  verified    boolean NOT NULL DEFAULT false,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS trufynd_email_verifications_idx ON trufynd.email_verifications (user_id, email, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS trufynd.admin_audit (
+  id          bigserial PRIMARY KEY,
+  action      text NOT NULL,
+  actor       text,
+  detail      text,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS trufynd.webhook_events (
+  id          bigserial PRIMARY KEY,
+  provider    text NOT NULL,
+  payload     text,
+  received_at timestamptz NOT NULL DEFAULT now()
+);
 
 CREATE TABLE IF NOT EXISTS trufynd.listing_scores (
   listing_uid text PRIMARY KEY,

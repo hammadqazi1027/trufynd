@@ -19,6 +19,7 @@ public class AuthFilter extends OncePerRequestFilter {
     public static final String USER_ID = "tf.userId";
     public static final String USER_EMAIL = "tf.email";
     public static final String USER_NAME = "tf.name";
+    public static final String USER_ROLE = "tf.role";
     public static final String COOKIE_NAME = "tf_session";
 
     private final JwtService jwtService;
@@ -50,6 +51,7 @@ public class AuthFilter extends OncePerRequestFilter {
                 request.setAttribute(USER_ID, Long.valueOf(claims.getSubject()));
                 request.setAttribute(USER_EMAIL, claims.get("email", String.class));
                 request.setAttribute(USER_NAME, claims.get("name", String.class));
+                request.setAttribute(USER_ROLE, claims.get("role", String.class));
             } catch (Exception ignored) {
                 // Expired or invalid cookies are treated as a guest.
             }

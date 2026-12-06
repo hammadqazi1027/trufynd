@@ -197,6 +197,7 @@ export interface User {
   role: string;
   phone: string | null;
   phoneVerified: boolean;
+  emailVerified?: boolean;
   createdAt?: string;
 }
 

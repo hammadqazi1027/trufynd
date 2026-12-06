@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Bell, Bookmark, TrendingDown, TrendingUp } from 'lucide-react';
+import { ArrowRight, Bell, Bookmark, Check, Flag, Trash2, TrendingDown, TrendingUp } from 'lucide-react';
 import type { Listing } from '../lib/types';
 import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
@@ -8,11 +8,17 @@ import { ListingCard } from '../components/ListingCard';
 import { EmptyState } from '../components/EmptyState';
 import { ListingGridSkeleton } from '../components/Skeletons';
 import { formatPKR } from '../lib/format';
+import { useToast } from '../context/ToastContext';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 
 export function WatchlistPage() {
   const { user, loading: authLoading } = useAuth();
   const [items, setItems] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const { toast } = useToast();
   const location = useLocation();
 
   const load = useCallback(async () => {
@@ -86,9 +92,10 @@ export function WatchlistPage() {
             in your alerts.
           </p>
         </div>
-        <Link to="/alerts" className="btn-outline w-fit">
-          <Bell size={15} /> View alerts
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/reports" className="btn-outline"><Flag size={15} /> My reports</Link>
+          <Link to="/alerts" className="btn-outline"><Bell size={15} /> View alerts</Link>
+        </div>
       </div>
 
       <div className="mt-6 grid grid-cols-3 gap-2 sm:max-w-xl sm:gap-3">
@@ -119,6 +126,19 @@ export function WatchlistPage() {
         <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((listing) => (
             <div key={listing.uid} className="relative">
+              <button
+                type="button"
+                onClick={() => setSelected((prev) => {
+                  const next = new Set(prev);
+                  if (next.has(listing.uid)) next.delete(listing.uid); else next.add(listing.uid);
+                  return next;
+                })}
+                className={`absolute right-14 top-3 z-20 grid h-7 w-7 place-items-center rounded-full border shadow-soft transition ${selected.has(listing.uid) ? 'border-forest bg-forest text-white' : 'border-white/70 bg-surface/90 text-transparent hover:text-ink/40'}`}
+                aria-label={selected.has(listing.uid) ? 'Deselect listing' : 'Select listing'}
+                aria-pressed={selected.has(listing.uid)}
+              >
+                <Check size={13} strokeWidth={3} />
+              </button>
               {listing.priceChange && (
                 <div
                   className={`mb-2 flex items-center justify-between rounded-xl px-3 py-2 text-[10px] font-extrabold ${
@@ -137,6 +157,40 @@ export function WatchlistPage() {
           ))}
         </div>
       )}
+
+      {selected.size > 0 && (
+        <div className="fixed inset-x-3 bottom-3 z-[70] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-cream px-3 py-2.5 shadow-lift sm:bottom-6">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-forest text-[10px] font-black text-white">{selected.size}</span>
+          <p className="flex-1 text-[11px] font-extrabold">selected</p>
+          <button type="button" onClick={() => setSelected(new Set())} className="text-[10px] font-bold text-muted hover:text-ink">Clear</button>
+          <button type="button" onClick={() => setConfirmOpen(true)} className="btn bg-risk px-3 py-2 text-[10px] text-white hover:bg-risk-deep">
+            <Trash2 size={12} /> Remove
+          </button>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title={`Remove ${selected.size} listing${selected.size === 1 ? '' : 's'}?`}
+        description="This removes the selected listings from your watchlist. You can always save them again from search."
+        confirmLabel="Remove selected"
+        busy={removing}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={async () => {
+          setRemoving(true);
+          try {
+            await Promise.all([...selected].map((uid) => api.del(`/watchlist/${uid}`)));
+            setItems((prev) => prev.filter((item) => !selected.has(item.uid)));
+            setSelected(new Set());
+            setConfirmOpen(false);
+            toast('Selected listings removed from your watchlist.', 'success');
+          } catch {
+            toast('Some listings could not be removed. Please retry.', 'error');
+          } finally {
+            setRemoving(false);
+          }
+        }}
+      />
     </div>
   );
 }

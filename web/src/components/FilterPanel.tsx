@@ -116,7 +116,7 @@ export function FilterPanel({
                     'flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[11.5px] font-bold transition',
                     active
                       ? 'border-forest/25 bg-mint-soft text-forest ring-1 ring-forest/10'
-                      : 'border-line bg-white text-ink/65 hover:border-forest/20',
+                      : 'border-line bg-surface text-ink/65 hover:border-forest/20',
                   )}
                 >
                   <Icon size={14} className={active ? 'text-forest' : 'text-muted'} />
@@ -187,7 +187,7 @@ export function FilterPanel({
                   'rounded-full border px-2.5 py-1 text-[10px] font-bold transition',
                   Number(filters.maxPrice) === value
                     ? 'border-forest/25 bg-mint-soft text-forest'
-                    : 'border-line bg-white text-muted hover:border-forest/20',
+                    : 'border-line bg-surface text-muted hover:border-forest/20',
                 )}
               >
                 Under {formatPKR(value, { compact: true })}
@@ -208,7 +208,7 @@ export function FilterPanel({
                   'h-9 min-w-9 rounded-full border px-3 text-[11px] font-extrabold transition',
                   filters.beds === value
                     ? 'border-forest bg-forest text-cream'
-                    : 'border-line bg-white text-ink/65 hover:border-forest/25',
+                    : 'border-line bg-surface text-ink/65 hover:border-forest/25',
                 )}
               >
                 {value}+
@@ -227,7 +227,7 @@ export function FilterPanel({
                   'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-[11.5px] font-bold transition',
                   (filters.band || '') === option.value
                     ? 'border-forest/25 bg-mint-soft text-forest'
-                    : 'border-line bg-white text-ink/65 hover:border-forest/20',
+                    : 'border-line bg-surface text-ink/65 hover:border-forest/20',
                 )}
               >
                 <input
@@ -260,7 +260,7 @@ export function FilterPanel({
                   'rounded-xl border px-2 py-2 text-[10.5px] font-extrabold transition',
                   (filters.source || '') === source.value
                     ? 'border-forest/25 bg-mint-soft text-forest'
-                    : 'border-line bg-white text-ink/60 hover:border-forest/20',
+                    : 'border-line bg-surface text-ink/60 hover:border-forest/20',
                 )}
               >
                 {source.label}

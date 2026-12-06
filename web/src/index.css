@@ -4,10 +4,59 @@
 
 @layer base {
   :root {
-    --paper: #f4f6f8;
-    --ink: #0b1220;
-    --forest: #1d4ed8;
-    --gold: #fb923c;
+    --tf-paper: 244 246 248;
+    --tf-cream: 255 255 255;
+    --tf-surface: 255 255 255;
+    --tf-ink: 11 18 32;
+    --tf-muted: 91 100 114;
+    --tf-line: 227 231 238;
+    --tf-forest: 29 78 216;
+    --tf-forest-deep: 11 27 58;
+    --tf-forest-soft: 59 130 246;
+    --tf-mint: 220 231 255;
+    --tf-mint-soft: 237 243 255;
+    --tf-mint-deep: 191 211 255;
+    --tf-gold: 251 146 60;
+    --tf-gold-soft: 255 240 228;
+    --tf-gold-deep: 194 65 12;
+    --tf-safe: 22 163 74;
+    --tf-safe-soft: 220 252 231;
+    --tf-safe-deep: 22 101 52;
+    --tf-caution: 217 119 6;
+    --tf-caution-soft: 254 243 199;
+    --tf-caution-deep: 146 64 14;
+    --tf-risk: 220 38 38;
+    --tf-risk-soft: 254 226 226;
+    --tf-risk-deep: 153 27 27;
+    color-scheme: light;
+  }
+
+  .dark {
+    --tf-paper: 8 15 30;
+    --tf-cream: 15 23 42;
+    --tf-surface: 17 28 49;
+    --tf-ink: 241 245 249;
+    --tf-muted: 148 163 184;
+    --tf-line: 36 48 68;
+    --tf-forest: 37 99 235;
+    --tf-forest-deep: 8 15 30;
+    --tf-forest-soft: 96 165 250;
+    --tf-mint: 30 58 95;
+    --tf-mint-soft: 23 42 70;
+    --tf-mint-deep: 51 85 130;
+    --tf-gold: 251 146 60;
+    --tf-gold-soft: 59 36 22;
+    --tf-gold-deep: 253 186 116;
+    --tf-safe: 34 197 94;
+    --tf-safe-soft: 20 83 45;
+    --tf-safe-deep: 134 239 172;
+    --tf-caution: 245 158 11;
+    --tf-caution-soft: 69 46 12;
+    --tf-caution-deep: 253 230 138;
+    --tf-risk: 239 68 68;
+    --tf-risk-soft: 69 26 26;
+    --tf-risk-deep: 254 202 202;
+    color-scheme: dark;
   }
 
   * {
@@ -18,12 +67,19 @@
     scroll-behavior: smooth;
   }
 
+  .dark body {
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(37, 99, 235, 0.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(251, 146, 60, 0.08), transparent 55%);
+  }
+
   body {
     @apply bg-paper font-sans text-ink antialiased;
     background-image:
       radial-gradient(1200px 600px at 85% -10%, rgba(220, 231, 255, 0.7), transparent 60%),
       radial-gradient(900px 500px at -10% 10%, rgba(255, 240, 228, 0.55), transparent 55%);
     background-attachment: fixed;
+    transition: background-color .25s ease, color .25s ease;
   }
 
   ::selection {
@@ -80,15 +136,15 @@
   }
 
   .btn-gold {
-    @apply btn bg-gold-deep text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#9a3412] hover:shadow-lift;
+    @apply btn bg-[#c2410c] text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#9a3412] hover:shadow-lift;
   }
 
   .btn-outline {
-    @apply btn border border-line bg-cream text-ink hover:-translate-y-0.5 hover:border-forest/30 hover:bg-white hover:shadow-soft;
+    @apply btn border border-line bg-cream text-ink hover:-translate-y-0.5 hover:border-forest/30 hover:bg-surface hover:shadow-soft;
   }
 
   .btn-ghost {
-    @apply btn text-ink/70 hover:bg-white/70 hover:text-ink;
+    @apply btn text-ink/70 hover:bg-surface/70 hover:text-ink;
   }
 
   .btn-sm {
@@ -116,7 +172,7 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink placeholder:font-medium placeholder:text-muted/60 focus:border-forest/40 focus:outline-none focus:ring-4 focus:ring-forest/10;
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink placeholder:font-medium placeholder:text-muted/60 focus:border-forest/40 focus:outline-none focus:ring-4 focus:ring-forest/10;
   }
 
   .label {

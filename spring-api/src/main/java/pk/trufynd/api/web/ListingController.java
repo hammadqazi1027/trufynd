@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import pk.trufynd.api.config.RateLimiter;
 import pk.trufynd.api.security.AuthSupport;
 import pk.trufynd.api.service.HomeService;
 import pk.trufynd.api.service.ListingService;
@@ -19,11 +20,13 @@ public class ListingController {
     private final ListingService listings;
     private final HomeService home;
     private final NlpParser parser;
+    private final RateLimiter rateLimiter;
 
-    public ListingController(ListingService listings, HomeService home, NlpParser parser) {
+    public ListingController(ListingService listings, HomeService home, NlpParser parser, RateLimiter rateLimiter) {
         this.listings = listings;
         this.home = home;
         this.parser = parser;
+        this.rateLimiter = rateLimiter;
     }
 
     @GetMapping("/home")
@@ -37,12 +40,15 @@ public class ListingController {
     }
 
     @GetMapping("/parse")
-    public Map<String, Object> parse(@RequestParam(value = "q", defaultValue = "") String q) {
+    public Map<String, Object> parse(@RequestParam(value = "q", defaultValue = "") String q,
+                                     HttpServletRequest request) {
+        rateLimiter.check(request, "parse", 200, 60_000L);
         return parser.parse(q);
     }
 
     @GetMapping("/listings")
     public Map<String, Object> search(@RequestParam Map<String, String> input, HttpServletRequest request) {
+        rateLimiter.check(request, "search", 180, 60_000L);
         Map<String, String> params = new LinkedHashMap<>(input);
         String q = params.getOrDefault("q", "").trim();
         Map<String, Object> parsed = null;

@@ -40,7 +40,7 @@ public class AuthService {
             Map<String, Object> row = jdbc.queryForList("""
                     INSERT INTO trufynd.users (email, name, password_hash)
                     VALUES (?, ?, ?)
-                    RETURNING id, email, name, role, phone, phone_verified_at, created_at
+                    RETURNING id, email, name, role, phone, phone_verified_at, email_verified_at, created_at
                     """, email, cleanName, passwordEncoder.encode(password)).get(0);
             Long id = ((Number) row.get("id")).longValue();
             jdbc.update("""
@@ -59,7 +59,7 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter your email and password.");
         }
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT id, email, name, role, phone, phone_verified_at, created_at, password_hash
+                SELECT id, email, name, role, phone, phone_verified_at, email_verified_at, created_at, password_hash
                 FROM trufynd.users WHERE lower(email) = ?
                 """, email);
         if (rows.isEmpty() || !passwordEncoder.matches(password, String.valueOf(rows.get(0).get("password_hash")))) {
@@ -70,7 +70,7 @@ public class AuthService {
 
     public Map<String, Object> me(long userId) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT id, email, name, role, phone, phone_verified_at, created_at
+                SELECT id, email, name, role, phone, phone_verified_at, email_verified_at, created_at
                 FROM trufynd.users WHERE id = ?
                 """, userId);
         return rows.isEmpty() ? null : user(rows.get(0));
@@ -78,7 +78,8 @@ public class AuthService {
 
     public String token(Map<String, Object> user) {
         return jwtService.create(((Number) user.get("id")).longValue(),
-                String.valueOf(user.get("email")), String.valueOf(user.get("name")));
+                String.valueOf(user.get("email")), String.valueOf(user.get("name")),
+                String.valueOf(user.getOrDefault("role", "buyer")));
     }
 
     private Map<String, Object> user(Map<String, Object> row) {
@@ -89,6 +90,7 @@ public class AuthService {
         out.put("role", row.getOrDefault("role", "buyer"));
         out.put("phone", row.get("phone"));
         out.put("phoneVerified", row.get("phone_verified_at") != null);
+        out.put("emailVerified", row.get("email_verified_at") != null);
         out.put("createdAt", row.get("created_at"));
         return out;
     }

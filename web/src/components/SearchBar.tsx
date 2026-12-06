@@ -176,7 +176,7 @@ export function SearchBar({ variant = 'hero' }: { variant?: 'hero' | 'compact' }
           }}
           className={cn(
             'rounded-full px-3.5 py-1.5 text-[12px] font-extrabold transition',
-            purpose === 'for-sale' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-white',
+            purpose === 'for-sale' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-surface',
           )}
         >
           Buy
@@ -189,7 +189,7 @@ export function SearchBar({ variant = 'hero' }: { variant?: 'hero' | 'compact' }
           }}
           className={cn(
             'rounded-full px-3.5 py-1.5 text-[12px] font-extrabold transition',
-            purpose === 'for-rent' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-white',
+            purpose === 'for-rent' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-surface',
           )}
         >
           Rent
@@ -202,7 +202,7 @@ export function SearchBar({ variant = 'hero' }: { variant?: 'hero' | 'compact' }
           }}
           className={cn(
             'rounded-full px-3.5 py-1.5 text-[12px] font-extrabold transition',
-            group === 'cars' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-white',
+            group === 'cars' ? 'bg-forest text-cream shadow-soft' : 'text-ink/55 hover:bg-surface',
           )}
         >
           Cars
@@ -212,7 +212,7 @@ export function SearchBar({ variant = 'hero' }: { variant?: 'hero' | 'compact' }
         </span>
       </div>
 
-      <div className="flex flex-col gap-1.5 rounded-[1.25rem] bg-white p-1.5 ring-1 ring-line/70 md:flex-row md:items-center md:rounded-full">
+      <div className="flex flex-col gap-1.5 rounded-[1.25rem] bg-surface p-1.5 ring-1 ring-line/70 md:flex-row md:items-center md:rounded-full">
         <div className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2">
           <Search size={18} className="shrink-0 text-forest/60" />
           <input

@@ -549,7 +549,7 @@ export function ListingPage() {
 
             <div className="mt-4 space-y-2">
               {(uniquePhones || []).slice(0, 3).map((phone, index) => (
-                <div key={`${phone.kind}-${index}`} className="flex items-center justify-between rounded-xl border border-line bg-white px-3 py-2.5">
+                <div key={`${phone.kind}-${index}`} className="flex items-center justify-between rounded-xl border border-line bg-surface px-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[11px] font-bold capitalize text-ink/70">
                     <Phone size={13} className="text-forest/50" /> {phone.kind}
                   </span>
@@ -559,7 +559,7 @@ export function ListingPage() {
                 </div>
               ))}
               {(!uniquePhones || uniquePhones.length === 0) && (
-                <div className="rounded-xl border border-line bg-white px-3 py-2.5 text-[10.5px] font-semibold text-muted">
+                <div className="rounded-xl border border-line bg-surface px-3 py-2.5 text-[10.5px] font-semibold text-muted">
                   Contact details are only visible on the original marketplace.
                 </div>
               )}

@@ -275,6 +275,9 @@ export function HomePage() {
             </div>
           ))}
         </div>
+        <p className="mt-3 text-center text-[10px] font-semibold text-muted/60">
+          Live index · last refreshed {timeAgo(data?.generatedAt)} · scores recalculated after every report
+        </p>
       </section>
 
       {/* SOURCES */}

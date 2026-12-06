@@ -30,7 +30,7 @@ export function FactorRow({
   const pct = Math.round((factor.points / factor.max) * 100);
 
   return (
-    <div className={cn('rounded-2xl border p-4', dark ? 'border-cream/10 bg-cream/[0.04]' : 'border-line bg-white')}>
+    <div className={cn('rounded-2xl border p-4', dark ? 'border-cream/10 bg-cream/[0.04]' : 'border-line bg-surface')}>
       <div className="flex items-start gap-3">
         <span
           className={cn(

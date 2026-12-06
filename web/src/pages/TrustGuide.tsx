@@ -105,7 +105,7 @@ export function TrustGuidePage() {
               {CHECKS.map((check) => {
                 const Icon = check.icon;
                 return (
-                  <div key={check.key} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-2.5">
+                  <div key={check.key} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5">
                     <span className={cn('grid h-8 w-8 place-items-center rounded-xl', check.color)}>
                       <Icon size={14} />
                     </span>
@@ -255,7 +255,7 @@ export function TrustGuidePage() {
               ['How often are listings checked?', 'The collectors run daily and the detail enricher refreshes descriptions and galleries throughout the day. The trust report shows the last checked time.'],
               ['What personal data is stored?', 'An email, a hashed password, and optionally a hashed one-time code for phone verification. Phone numbers are masked on the page.'],
             ].map(([question, answer]) => (
-              <details key={question} className="group rounded-2xl border border-line bg-cream p-4 open:bg-white open:shadow-soft">
+              <details key={question} className="group rounded-2xl border border-line bg-cream p-4 open:bg-surface open:shadow-soft">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[12.5px] font-extrabold">
                   {question}
                   <ChevronDown size={15} className="shrink-0 text-muted transition group-open:rotate-180" />

@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ApiError } from '../lib/api';
 import { cn } from '../lib/format';
+import { Recaptcha } from '../components/Recaptcha';
 
 function AuthVisual() {
   return (
@@ -77,6 +78,7 @@ function AuthShell({ mode }: { mode: 'login' | 'register' }) {
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [captcha, setCaptcha] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -90,13 +92,20 @@ function AuthShell({ mode }: { mode: 'login' | 'register' }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setError('Please enter a valid email address.');
     if (password.length < 8) return setError('Password must be at least 8 characters.');
     if (!isLogin && password !== confirm) return setError('Passwords do not match.');
+    if (!captcha) return setError('Please complete the human verification.');
 
     setSubmitting(true);
     try {
-      if (isLogin) await login(email, password);
-      else await register(name.trim(), email, password);
-      toast(isLogin ? 'Welcome back.' : 'Your account is ready.', 'success');
-      navigate(next, { replace: true });
+      if (isLogin) {
+        await login(email, password, captcha);
+        toast('Welcome back.', 'success');
+        navigate(next, { replace: true });
+      } else {
+        await register(name.trim(), email, password);
+        localStorage.setItem('tf_onboarding_pending', 'true');
+        toast('Your account is ready. Let us set up your search.', 'success');
+        navigate(`/welcome?next=${encodeURIComponent(next)}`, { replace: true });
+      }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -208,6 +217,8 @@ function AuthShell({ mode }: { mode: 'login' | 'register' }) {
               </span>
             </label>
           )}
+
+          <Recaptcha onChange={setCaptcha} />
 
           {error && (
             <div role="alert" className="rounded-2xl border border-risk/20 bg-risk-soft px-4 py-3 text-[12px] font-bold text-risk-deep">

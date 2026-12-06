@@ -110,7 +110,7 @@ export function ReportButton({
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-white text-muted hover:text-ink"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-surface text-muted hover:text-ink"
                   aria-label="Close"
                 >
                   <X size={16} />
@@ -129,11 +129,11 @@ export function ReportButton({
                     </div>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl border border-line bg-white p-4 text-center">
+                    <div className="rounded-2xl border border-line bg-surface p-4 text-center">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">New score</p>
                       <p className="display mt-1 text-3xl font-semibold">{result.score}</p>
                     </div>
-                    <div className="rounded-2xl border border-line bg-white p-4 text-center">
+                    <div className="rounded-2xl border border-line bg-surface p-4 text-center">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">Open reports</p>
                       <p className="display mt-1 text-3xl font-semibold">{result.openReports}</p>
                     </div>
@@ -161,7 +161,7 @@ export function ReportButton({
                           'flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition',
                           reason === item.value
                             ? 'border-forest/30 bg-mint-soft ring-1 ring-forest/15'
-                            : 'border-line bg-white hover:border-forest/20',
+                            : 'border-line bg-surface hover:border-forest/20',
                         )}
                       >
                         <input
