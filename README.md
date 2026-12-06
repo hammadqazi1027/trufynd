@@ -180,7 +180,8 @@ search** UI, not a live support agent:
 - It works for guests; saving still requires an account
 
 <p align="center">
-  <img src="docs/screenshots/chat.jpg" alt="Ask Trufynd chat box" width="76%" />
+  <a href="docs/screenshots/assistant.jpg"><img src="docs/screenshots/assistant.jpg" alt="Agent Trufynd full-page chat" width="58%" /></a>
+  <a href="docs/screenshots/chat.jpg"><img src="docs/screenshots/chat.jpg" alt="Ask Trufynd floating chat box" width="39%" /></a>
 </p>
 
 ---
