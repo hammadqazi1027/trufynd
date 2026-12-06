@@ -19,7 +19,6 @@ public class WebConfig implements WebMvcConfigurer {
         for (int i = 0; i < origins.length; i++) origins[i] = origins[i].trim();
         registry.addMapping("/api/**")
                 .allowedOrigins(origins)
-                .allowedOriginPatterns("https://*.vercel.app")
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);
