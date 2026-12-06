@@ -49,18 +49,6 @@ CREATE TABLE IF NOT EXISTS trufynd.reports (
 );
 CREATE INDEX IF NOT EXISTS trufynd_reports_listing_idx ON trufynd.reports (listing_uid, status);
 
-CREATE TABLE IF NOT EXISTS trufynd.verifications (
-  id          bigserial PRIMARY KEY,
-  user_id     bigint NOT NULL REFERENCES trufynd.users(id) ON DELETE CASCADE,
-  phone       text NOT NULL,
-  code_hash   text NOT NULL,
-  expires_at  timestamptz NOT NULL,
-  attempts    integer NOT NULL DEFAULT 0,
-  verified    boolean NOT NULL DEFAULT false,
-  created_at  timestamptz NOT NULL DEFAULT now()
-);
-CREATE INDEX IF NOT EXISTS trufynd_verifications_user_idx ON trufynd.verifications (user_id, phone, created_at DESC);
-
 CREATE TABLE IF NOT EXISTS trufynd.email_verifications (
   id          bigserial PRIMARY KEY,
   user_id     bigint NOT NULL REFERENCES trufynd.users(id) ON DELETE CASCADE,
